@@ -1,4 +1,4 @@
-package echo
+package rehear
 
 // Settings is the validated, audio-free part of persistent preferences.
 // The UI adapter will supply and store the raw values through Fyne.

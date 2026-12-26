@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	echo "com.matheusmv.echo"
+	rehear "com.matheusmv.rehear"
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
@@ -45,18 +45,18 @@ func (b *recordButton) DragEnd()                { b.up() }
 func (b *recordButton) Tapped(*fyne.PointEvent) {}
 
 func main() {
-	a := app.NewWithID("com.matheusmv.echo")
+	a := app.NewWithID("com.matheusmv.rehear")
 	prefs := a.Preferences()
 	raw := map[string]string{}
 	for _, key := range []string{"mode", "autoplay", "topmost"} {
 		raw[key] = prefs.String(key)
 	}
-	settings := echo.ParseSettings(raw)
-	m := echo.NewModel(settings.AutoPlay)
-	b := echo.NewMalgoBackend()
-	wf := echo.NewWorkflow(m, b)
-	input := echo.NewInput(settings.Mode)
-	w := a.NewWindow("Echo for Mac")
+	settings := rehear.ParseSettings(raw)
+	m := rehear.NewModel(settings.AutoPlay)
+	b := rehear.NewMalgoBackend()
+	wf := rehear.NewWorkflow(m, b)
+	input := rehear.NewInput(settings.Mode)
+	w := a.NewWindow("Rehear")
 	if settings.AlwaysOnTop {
 		if dw, ok := w.(desktop.Window); ok {
 			dw.RequestAlwaysOnTop()
@@ -68,7 +68,7 @@ func main() {
 	var record *recordButton
 	work := make(chan func(), 64)
 	var physicalMu sync.Mutex
-	physicalDown := map[echo.Source]bool{}
+	physicalDown := map[rehear.Source]bool{}
 	send := func(fn func()) { work <- fn }
 	var replay, stop, save, discard *widget.Button
 	var mode *widget.Select
@@ -76,40 +76,40 @@ func main() {
 	initializing := true
 	update := func() {
 		s := m.Snapshot()
-		if s.Phase == echo.Recording {
+		if s.Phase == rehear.Recording {
 			s.Frames = b.CapturedFrames()
 		}
 		fyne.Do(func() {
 			switch s.Phase {
-			case echo.Empty:
+			case rehear.Empty:
 				status.SetText("Ready — no recording")
-			case echo.Ready:
+			case rehear.Ready:
 				status.SetText("Ready — recording available")
-			case echo.Starting:
+			case rehear.Starting:
 				status.SetText("Starting microphone…")
-			case echo.Recording:
+			case rehear.Recording:
 				status.SetText("Recording")
-			case echo.Stopping:
+			case rehear.Stopping:
 				status.SetText("Stopping…")
-			case echo.Playing:
+			case rehear.Playing:
 				status.SetText("Playing")
 			}
 			if s.Message != "" {
 				status.SetText(status.Text + " — " + s.Message)
 			}
-			duration.SetText(fmt.Sprintf("%d:%02d", s.Frames/echo.SampleRate/60, s.Frames/echo.SampleRate%60))
-			if s.Phase == echo.Recording {
+			duration.SetText(fmt.Sprintf("%d:%02d", s.Frames/rehear.SampleRate/60, s.Frames/rehear.SampleRate%60))
+			if s.Phase == rehear.Recording {
 				record.SetText("Stop recording")
 			} else {
 				record.SetText("Record")
 			}
-			busy := s.Phase == echo.Starting || s.Phase == echo.Stopping || s.Saving
+			busy := s.Phase == rehear.Starting || s.Phase == rehear.Stopping || s.Saving
 			if busy {
 				record.Disable()
 			} else {
 				record.Enable()
 			}
-			if (s.Phase == echo.Ready || s.Phase == echo.Playing) && !s.Saving {
+			if (s.Phase == rehear.Ready || s.Phase == rehear.Playing) && !s.Saving {
 				replay.Enable()
 				save.Enable()
 				discard.Enable()
@@ -118,12 +118,12 @@ func main() {
 				save.Disable()
 				discard.Disable()
 			}
-			if s.Phase == echo.Playing && !s.Saving {
+			if s.Phase == rehear.Playing && !s.Saving {
 				stop.Enable()
 			} else {
 				stop.Disable()
 			}
-			if s.Phase == echo.Recording || busy {
+			if s.Phase == rehear.Recording || busy {
 				mode.Disable()
 				top.Disable()
 			} else {
@@ -132,24 +132,24 @@ func main() {
 			}
 		})
 	}
-	act := func(a echo.InputAction) {
+	act := func(a rehear.InputAction) {
 		switch a {
-		case echo.StartAction:
+		case rehear.StartAction:
 			fyne.Do(func() { status.SetText("Starting microphone…") })
 			if err := wf.Start(); err != nil {
-				fyne.Do(func() { dialog.ShowError(echo.ExplainCaptureError(err), w) })
+				fyne.Do(func() { dialog.ShowError(rehear.ExplainCaptureError(err), w) })
 			}
-		case echo.StopAction:
+		case rehear.StopAction:
 			fyne.Do(func() { status.SetText("Stopping…") })
-			if err := wf.Stop(echo.NormalStop); err != nil {
+			if err := wf.Stop(rehear.NormalStop); err != nil {
 				fyne.Do(func() { dialog.ShowError(err, w) })
 			}
-		case echo.InterruptedStopAction:
-			_ = wf.Stop(echo.FocusLossStop)
+		case rehear.InterruptedStopAction:
+			_ = wf.Stop(rehear.FocusLossStop)
 		}
 		update()
 	}
-	press := func(src echo.Source) {
+	press := func(src rehear.Source) {
 		physicalMu.Lock()
 		if physicalDown[src] {
 			physicalMu.Unlock()
@@ -157,9 +157,9 @@ func main() {
 		}
 		physicalDown[src] = true
 		physicalMu.Unlock()
-		work <- func() { act(input.Press(src, m.Snapshot().Phase == echo.Recording)) }
+		work <- func() { act(input.Press(src, m.Snapshot().Phase == rehear.Recording)) }
 	}
-	release := func(src echo.Source) {
+	release := func(src rehear.Source) {
 		physicalMu.Lock()
 		if !physicalDown[src] {
 			physicalMu.Unlock()
@@ -169,7 +169,7 @@ func main() {
 		physicalMu.Unlock()
 		work <- func() { act(input.Release(src)) }
 	}
-	record = newRecordButton(func() { press(echo.Mouse) }, func() { release(echo.Mouse) })
+	record = newRecordButton(func() { press(rehear.Mouse) }, func() { release(rehear.Mouse) })
 	replay = widget.NewButton("Replay", func() { send(func() { _ = wf.Replay(); update() }) })
 	stop = widget.NewButton("Stop playback", func() { send(func() { _ = wf.StopPlayback(); update() }) })
 	discard = widget.NewButton("Discard", func() { send(func() { _ = wf.Discard(); update() }) })
@@ -196,7 +196,7 @@ func main() {
 						return
 					}
 					entry := widget.NewEntry()
-					entry.SetText(time.Now().Format("echo-20060102-150405.wav"))
+					entry.SetText(time.Now().Format("rehear-20060102-150405.wav"))
 					form := dialog.NewForm("Save WAV", "Save", "Cancel", []*widget.FormItem{widget.NewFormItem("File name", entry)}, func(ok bool) {
 						if !ok {
 							finishSave(token)
@@ -219,9 +219,9 @@ func main() {
 								}
 								var saveErr error
 								if confirmed == nil {
-									saveErr = echo.SaveNewWAV(path, pcm, echo.SampleRate, echo.Channels)
+									saveErr = rehear.SaveNewWAV(path, pcm, rehear.SampleRate, rehear.Channels)
 								} else {
-									saveErr = echo.SaveConfirmedWAV(path, confirmed, pcm, echo.SampleRate, echo.Channels)
+									saveErr = rehear.SaveConfirmedWAV(path, confirmed, pcm, rehear.SampleRate, rehear.Channels)
 								}
 								m.EndSave(token)
 								update()
@@ -269,24 +269,24 @@ func main() {
 			return
 		}
 		send(func() {
-			next := echo.Toggle
+			next := rehear.Toggle
 			if value == "Hold" {
-				next = echo.Hold
+				next = rehear.Hold
 			}
 			s := m.Snapshot()
-			blocked := s.Saving || s.Phase == echo.Starting || s.Phase == echo.Recording || s.Phase == echo.Stopping
+			blocked := s.Saving || s.Phase == rehear.Starting || s.Phase == rehear.Recording || s.Phase == rehear.Stopping
 			if !blocked && input.SetMode(next, false) {
 				prefs.SetString("mode", strings.ToLower(value))
 			} else {
 				current := "Toggle"
-				if input.Mode == echo.Hold {
+				if input.Mode == rehear.Hold {
 					current = "Hold"
 				}
 				fyne.Do(func() { initializing = true; mode.SetSelected(current); initializing = false })
 			}
 		})
 	})
-	if settings.Mode == echo.Hold {
+	if settings.Mode == rehear.Hold {
 		mode.SetSelected("Hold")
 	} else {
 		mode.SetSelected("Toggle")
@@ -303,13 +303,13 @@ func main() {
 		}
 		send(func() {
 			s := m.Snapshot()
-			if s.Saving || s.Phase == echo.Starting || s.Phase == echo.Recording || s.Phase == echo.Stopping {
+			if s.Saving || s.Phase == rehear.Starting || s.Phase == rehear.Recording || s.Phase == rehear.Stopping {
 				current := prefs.String("topmost") == "true"
 				fyne.Do(func() { initializing = true; top.SetChecked(current); initializing = false })
 				return
 			}
 			prefs.SetString("topmost", fmt.Sprint(on))
-			fyne.Do(func() { dialog.ShowInformation("Restart required", "Restart Echo to apply always on top.", w) })
+			fyne.Do(func() { dialog.ShowInformation("Restart required", "Restart Rehear to apply always on top.", w) })
 		})
 	})
 	top.SetChecked(settings.AlwaysOnTop)
@@ -324,12 +324,12 @@ func main() {
 			}
 			switch e.Name {
 			case fyne.KeySpace:
-				press(echo.Space)
+				press(rehear.Space)
 			case fyne.KeyR:
 				send(func() { _ = wf.Replay(); update() })
 			case fyne.KeyEscape:
 				send(func() {
-					if m.Snapshot().Phase == echo.Playing {
+					if m.Snapshot().Phase == rehear.Playing {
 						_ = wf.StopPlayback()
 					} else {
 						_ = wf.Discard()
@@ -340,7 +340,7 @@ func main() {
 		})
 		c.SetOnKeyUp(func(e *fyne.KeyEvent) {
 			if e.Name == fyne.KeySpace {
-				release(echo.Space)
+				release(rehear.Space)
 			}
 		})
 	}
@@ -362,18 +362,18 @@ func main() {
 				fn()
 			case <-ticker.C:
 				s := m.Snapshot()
-				if s.Phase == echo.Recording {
+				if s.Phase == rehear.Recording {
 					if b.AtLimit() {
 						input.LimitReached()
-						_ = wf.Stop(echo.LimitStop)
+						_ = wf.Stop(rehear.LimitStop)
 					} else if b.CaptureInterrupted() {
 						_ = wf.CaptureInterrupted()
 					}
 				}
-				if s.Phase == echo.Playing && b.PlaybackInterrupted() {
+				if s.Phase == rehear.Playing && b.PlaybackInterrupted() {
 					wf.PlaybackEnded(wf.PlaybackToken(), fmt.Errorf("playback device interrupted"))
 					playbackEnd = time.Time{}
-				} else if s.Phase == echo.Playing && b.PlaybackFilled() {
+				} else if s.Phase == rehear.Playing && b.PlaybackFilled() {
 					if token := wf.PlaybackToken(); token != playbackToken {
 						playbackToken = token
 						playbackEnd = time.Time{}

@@ -1,4 +1,4 @@
-package echo
+package rehear
 
 import (
 	"errors"
@@ -15,7 +15,7 @@ func SaveNewWAV(path string, pcm []byte, sampleRate, channels int) (err error) {
 	if path == "" {
 		return errors.New("empty export path")
 	}
-	staging, err := os.CreateTemp(filepath.Dir(path), ".echo-export-*")
+	staging, err := os.CreateTemp(filepath.Dir(path), ".rehear-export-*")
 	if err != nil {
 		return err
 	}
@@ -43,7 +43,7 @@ func SaveConfirmedWAV(path string, confirmed os.FileInfo, pcm []byte, sampleRate
 	if path == "" || confirmed == nil {
 		return errors.New("missing confirmed export destination")
 	}
-	staging, err := os.CreateTemp(filepath.Dir(path), ".echo-export-*")
+	staging, err := os.CreateTemp(filepath.Dir(path), ".rehear-export-*")
 	if err != nil {
 		return err
 	}

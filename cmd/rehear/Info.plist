@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleExecutable</key><string>Echo</string>
-  <key>CFBundleIdentifier</key><string>com.matheusmv.echo</string>
+  <key>CFBundleExecutable</key><string>Rehear</string>
+  <key>CFBundleIdentifier</key><string>com.matheusmv.rehear</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleName</key><string>Echo for Mac</string>
-  <key>CFBundleIconFile</key><string>Echo.icns</string>
+  <key>CFBundleName</key><string>Rehear</string>
+  <key>CFBundleIconFile</key><string>Rehear.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>NSMicrophoneUsageDescription</key><string>Record your voice for local speaking practice.</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>LSMinimumSystemVersion</key><string>26.0</string>

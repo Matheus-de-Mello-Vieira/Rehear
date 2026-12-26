@@ -2,7 +2,7 @@
 
 ## Objective
 
-Implement the small offline Echo-style voice-practice recorder described in SPEC.md. Preserve the normal record → listen → repeat loop. Do not build a voice-analysis product.
+Implement the small offline voice-practice recorder described in SPEC.md. Preserve the normal record → listen → repeat loop. Do not build a voice-analysis product.
 
 ## Authority and process
 

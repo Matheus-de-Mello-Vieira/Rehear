@@ -1,8 +1,8 @@
-# Echo for Mac
+# Rehear
 
 A small, offline macOS desktop application for repeated voice practice: record, automatically listen, and repeat. Audio is disposable by default and can be exported explicitly as WAV. No speech analysis or recording library.
 
-**Status:** packaged Intel recorder candidate. The user confirmed build 2's record → stop → playback loop and earlier checks of permission recovery, Hold gestures, Save, preferences, shortcuts, the 10-minute cap, and 20 cycles. Playback tail, several edge cases, and full release acceptance remain open. See [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md).
+**Status:** Intel recorder candidate. Earlier native checks passed on the Echo-named build; the renamed Rehear bundle still needs an interactive microphone and playback retest. Playback tail, several edge cases, and full release acceptance remain open. See [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md).
 
 ## Build locally
 
@@ -12,12 +12,12 @@ On an Intel Mac with Go 1.27.1 and Xcode Command Line Tools:
 make test
 make check
 make package
-open dist/Echo.app
+open dist/Rehear.app
 ```
 
-`dist/Echo.app` includes the executable and microphone usage description, uses bundle ID `com.matheusmv.echo`, and targets macOS 26 or later. Packaging applies a local ad hoc signature; it is not Developer ID signed or notarized for public distribution. Audio capture begins only when Record is activated. Saving requires an explicit Save WAV action.
+`dist/Rehear.app` includes the executable and microphone usage description, uses bundle ID `com.matheusmv.rehear`, and targets macOS 26 or later. Packaging applies a local ad hoc signature; it is not Developer ID signed or notarized for public distribution. Audio capture begins only when Record is activated. Saving requires an explicit Save WAV action.
 
-For a personal install, copy `dist/Echo.app` into your Applications folder and open it from Finder. The package contains its Go runtime and links only to macOS system frameworks; no separate Go, Python, or audio executable is needed to run it.
+For a personal install, copy `dist/Rehear.app` into your Applications folder and open it from Finder. The package contains its Go runtime and links only to macOS system frameworks; no separate Go, Python, or audio executable is needed to run it.
 
 The custom app icon is in `assets/`. The current Save flow asks for a local folder and then a filename; existing destinations require confirmation.
 
@@ -43,4 +43,4 @@ The custom app icon is in `assets/`. The current Save flow asks for a local fold
 
 SPEC.md governs product behavior. DESIGN.md is a proposed implementation, not an override. ACCEPTANCE.md operationalizes the specification; discrepancies must be resolved rather than silently interpreted. A checked task is not proof of an acceptance pass.
 
-The name is a working title for a personal project; no affiliation with the Android Echo app is implied. A public release, licensing decision, and final application identity are outside this baseline.
+Rehear is the current product name. Public distribution and licensing remain outside this baseline.

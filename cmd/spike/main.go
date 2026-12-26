@@ -11,8 +11,8 @@ import (
 
 func main() {
 	_ = malgo.DefaultDeviceConfig(malgo.Capture)
-	a := app.NewWithID("example.com.echo-mac.spike")
-	w := a.NewWindow("Echo feasibility spike")
+	a := app.NewWithID("com.matheusmv.rehear.spike")
+	w := a.NewWindow("Rehear feasibility spike")
 	w.SetContent(container.NewVBox(widget.NewLabel("Native compilation and launch check only")))
 	w.ShowAndRun()
 }

@@ -1,5 +1,13 @@
 # Implementation and acceptance report — updated 2026-12-26
 
+## Rehear rename
+
+The user selected **Rehear** as the product name. The current source uses module, bundle and preference ID `com.matheusmv.rehear`, entry point `cmd/rehear`, and package target `dist/Rehear.app`. The icon assets, WAV filename suggestion, export staging prefix, permission guidance, window title and feasibility-spike identity also use Rehear. The prior Echo build 2 observations below remain historical evidence for the implementation before the rename; they do not establish that the new bundle has passed native microphone, permission, playback or preference checks. The new preference ID starts with defaults rather than reading the former Echo preference store. The old `dist/Echo.app` remains untouched for comparison.
+
+`GOCACHE=/private/tmp/echo-go-cache make package` passed for Rehear, including `codesign --verify`, `plutil -lint` and x86_64 `file` checks. Its plist reports bundle ID `com.matheusmv.rehear`, name `Rehear`, build 3 and minimum macOS 26.0. `otool -L` lists macOS system libraries/frameworks. The linker repeated the existing duplicate `-lobjc` warning. The package has not undergone interactive microphone or playback testing.
+
+`GOCACHE=/private/tmp/echo-go-cache make test` and `make check` passed after the rename: Go tests, race tests and vet completed for the full module. Initial parallel runs with a cold `rehear-go-cache` were interrupted while compiling dependencies; they were not counted as test failures or passes. No unattended microphone test was run.
+
 ## Environment and T00/T01
 
 - Project directory initially held only Markdown starter files and was not a Git repository. No user code was overwritten.
@@ -66,9 +74,9 @@ The workflow runs on a worker and uses a Malgo adapter. Native callbacks now use
 - Follow-up verification on 2026-12-26 left `dist/Echo.app` untouched. `GOCACHE=/private/tmp/echo-go-cache make test` and `make check` passed (Go test results were cached; vet ran). `plutil -lint` and `codesign --verify --verbose=2` passed; plist values were build 2, ID `com.matheusmv.echo`, and minimum macOS 26.0. `file` reported x86_64, and `otool -L` listed only macOS frameworks and system libraries. `GOCACHE=/private/tmp/echo-go-cache go build -o /private/tmp/echo-source-check ./cmd/echo` passed with the existing duplicate `-lobjc` linker warning. The separate build and signed bundle have matching Go version and module dependency metadata; their bytes differ, so this check does not establish byte-for-byte source-to-bundle identity.
 - AC-18 passed by user report after the authorization fix. Other cases have partial evidence or remain NOT RUN as shown below; the release gate is still open.
 
-### Acceptance case status
+### Echo build 2 acceptance case status (historical)
 
-`PARTIAL` means some required observations passed but the full A+M case has not. Dates and environment are as recorded above. The agent did not run unattended microphone tests.
+`PARTIAL` means some required observations passed but the full A+M case has not. Dates and environment are as recorded above. These statuses describe the prior Echo-named build. Rehear's renamed native bundle has not been interactively checked; its automated test and package results are recorded above. The agent did not run unattended microphone tests.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
@@ -104,4 +112,4 @@ The workflow runs on a worker and uses a Malgo adapter. Native callbacks now use
 2. Add deterministic native-adapter boundary failure tests where practical, review callback concurrency, and measure start/stop response on the target Mac. The overwrite check-to-rename race remains unresolved for AC-13.
 3. Execute the remaining ACCEPTANCE.md matrix and release gate only when evidence is available. The bundle identity, minimum macOS and personal ad hoc signing scope are already selected.
 
-`dist/Echo.app` is a local recorder candidate. It has not passed the release gate and is not signed or notarized for public distribution.
+The renamed `dist/Rehear.app` is a local recorder candidate once packaged. It has not passed the release gate and is not signed or notarized for public distribution. The prior `dist/Echo.app` remains the user-tested build.

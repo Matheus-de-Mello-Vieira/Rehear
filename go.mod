@@ -1,4 +1,4 @@
-module com.matheusmv.echo
+module com.matheusmv.rehear
 
 go 1.27.1
 

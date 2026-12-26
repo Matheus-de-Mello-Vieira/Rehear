@@ -1,4 +1,4 @@
-# Product specification — Echo for Mac
+# Product specification — Rehear
 
 - Version: 0.1 local baseline
 - Date: 2026-12-26
@@ -104,4 +104,4 @@ Operations not valid in the current state are ignored or visibly disabled. Rapid
 
 The requested core is fixed for this baseline: toggle default, configurable hold mode, automatic listening, no routine persistence, explicit save, no analysis, standalone Intel Mac app. The user approved the working defaults on 2026-12-26: 10-minute cap, 48 kHz mono S16 WAV, documented shortcuts, Hold focus-loss stop, and system default devices. Always-on-top defaults Off, and closing does not prompt to save. The 500 ms responsiveness target remains a proposed measurement target, not a proven guarantee.
 
-The user selected macOS 26 as the minimum version, `com.matheusmv.echo` as bundle identifier, a custom app icon, and personal local installation with ad hoc signing for v0.1. Public distribution and notarization remain outside this baseline. Native always-on-top and Hold input support are tracked in the acceptance report. No audio features are to be added merely because the libraries make them available.
+The user selected macOS 26 as the minimum version, `com.matheusmv.rehear` as bundle identifier, a custom app icon, and personal local installation with ad hoc signing for v0.1. Public distribution and notarization remain outside this baseline. Native always-on-top and Hold input support are tracked in the acceptance report. No audio features are to be added merely because the libraries make them available.

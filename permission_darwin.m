@@ -1,7 +1,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <dispatch/dispatch.h>
 
-int echo_microphone_permission(void) {
+int rehear_microphone_permission(void) {
     AVAuthorizationStatus status = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeAudio];
     if (status == AVAuthorizationStatusAuthorized) return 1;
     if (status != AVAuthorizationStatusNotDetermined) return 0;

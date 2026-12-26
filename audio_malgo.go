@@ -1,4 +1,4 @@
-package echo
+package rehear
 
 import (
 	"errors"
@@ -31,15 +31,15 @@ func ExplainCaptureError(err error) error {
 		return nil
 	}
 	if errors.Is(err, ErrMicrophoneDenied) {
-		return fmt.Errorf("microphone access denied. Enable Echo for Mac in System Settings > Privacy & Security > Microphone, then retry: %w", err)
+		return fmt.Errorf("microphone access denied. Enable Rehear in System Settings > Privacy & Security > Microphone, then retry: %w", err)
 	}
 	if errors.Is(err, malgo.ErrAccessDenied) {
-		return fmt.Errorf("microphone access denied. Enable Echo for Mac in System Settings > Privacy & Security > Microphone, then retry: %w", err)
+		return fmt.Errorf("microphone access denied. Enable Rehear in System Settings > Privacy & Security > Microphone, then retry: %w", err)
 	}
 	if errors.Is(err, malgo.ErrNoDevice) {
 		return fmt.Errorf("no default microphone is available. Connect or select one in System Settings, then retry: %w", err)
 	}
-	return fmt.Errorf("could not start the microphone. Check its connection and Echo for Mac's access in System Settings > Privacy & Security > Microphone, then retry: %w", err)
+	return fmt.Errorf("could not start the microphone. Check its connection and Rehear's access in System Settings > Privacy & Security > Microphone, then retry: %w", err)
 }
 func (b *MalgoBackend) AtLimit() bool             { return b.limit.Load() }
 func (b *MalgoBackend) CaptureInterrupted() bool  { return b.interrupted.Load() }

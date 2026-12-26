@@ -4,7 +4,7 @@ Use this prompt in a new session rooted in the intended project repository, afte
 
 ---
 
-Implement the initial version of Echo for Mac, a minimal offline voice-practice recorder, using the specification artifacts in this repository. This is spec-driven development, not an invitation to invent product features.
+Implement the initial version of Rehear, a minimal offline voice-practice recorder, using the specification artifacts in this repository. This is spec-driven development, not an invitation to invent product features.
 
 Read `AGENTS.md`, `README.md`, `SPEC.md`, `DESIGN.md`, `ACCEPTANCE.md`, and `TASKS.md` in full. Treat the product specification as normative. Start by inspecting repository state and identifying conflicts, assumptions, the actual macOS/CPU/build environment, and the provisional choices that need review. Use the draft defaults as working assumptions for reversible implementation choices; do not silently promote them to user-approved decisions. Raise material scope or irreversible decisions before changing the baseline.
 
