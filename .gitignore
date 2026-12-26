@@ -1,0 +1,15 @@
+# Packaged applications and local build output
+/dist/
+*.app/
+*.test
+*.out
+coverage*.txt
+
+# macOS and editor files
+.DS_Store
+._*
+*.swp
+*.swo
+
+# Local agent configuration
+/.codex/
