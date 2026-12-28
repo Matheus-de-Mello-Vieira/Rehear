@@ -1,12 +1,38 @@
 # Rehear
 
-A small, offline macOS desktop application for repeated voice practice: record, automatically listen, and repeat. Audio is disposable by default and can be exported explicitly as WAV. No speech analysis or recording library.
+Rehear is a small, offline macOS app for voice practice. Record a short attempt, hear it back automatically, and repeat. It keeps only the latest recording in memory; audio is written to disk only when you choose **Save WAV**.
 
-**Status:** Intel recorder candidate. Earlier native checks passed on the Echo-named build; the renamed Rehear bundle still needs an interactive microphone and playback retest. Playback tail, several edge cases, and full release acceptance remain open. See [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md).
+![Rehear idle window with Record, playback controls, and preferences](docs/images/rehear-window.png)
 
-## Build locally
+Screenshot from a local session. Settings shown may differ from a fresh install.
 
-On an Intel Mac with Go 1.27.1 and Xcode Command Line Tools:
+**Status:** Source publication candidate, work in progress. The renamed Rehear app has not completed interactive microphone and playback acceptance checks. There is no public binary release yet. See [current status](docs/project/IMPLEMENTATION_REPORT.md).
+
+## Use Rehear
+
+1. Open the app and allow microphone access when you first choose **Record**.
+2. In the default **Toggle** mode, click **Record** to start and **Stop recording** to finish. Playback starts automatically.
+3. Click **Record** again for a new attempt. The previous attempt is replaced when the new capture starts successfully.
+4. Use **Replay** to listen again, **Stop playback** to stop listening, or **Discard** to clear the recording.
+5. Use **Save WAV** only if you want to keep a file. Choose a local folder, then a filename. Rehear asks before replacing an existing file.
+
+Select **Hold** to record only while holding the Record button or Space. **Play after recording** can be turned off. **Always on top** takes effect after restarting the app. Preferences persist; recordings do not. Each attempt has a 10-minute limit.
+
+### Keyboard shortcuts
+
+Shortcuts apply when the main window has focus and no dialog or text field is using the keyboard.
+
+| Key | Action |
+| --- | --- |
+| Space | Start or stop in Toggle mode; hold to record in Hold mode |
+| R | Replay the latest recording |
+| Escape | Stop playback, or discard a recording when ready |
+| Command-S | Open Save WAV when a recording is available |
+| Command-Q | Quit |
+
+## Build for local use
+
+Build on an **Intel Mac running macOS 26 or later** with Go 1.27.1 and Xcode Command Line Tools:
 
 ```sh
 make test
@@ -15,32 +41,16 @@ make package
 open dist/Rehear.app
 ```
 
-`dist/Rehear.app` includes the executable and microphone usage description, uses bundle ID `com.matheusmv.rehear`, and targets macOS 26 or later. Packaging applies a local ad hoc signature; it is not Developer ID signed or notarized for public distribution. Audio capture begins only when Record is activated. Saving requires an explicit Save WAV action.
+The package contains the app runtime and links to macOS system libraries; the user does not need Go installed to run the packaged app. It uses bundle ID `com.matheusmv.rehear` and is **ad hoc signed for personal local use**. It is not Developer ID signed or notarized for public distribution. The current build and acceptance evidence are in [the implementation report](docs/project/IMPLEMENTATION_REPORT.md).
 
-For a personal install, copy `dist/Rehear.app` into your Applications folder and open it from Finder. The package contains its Go runtime and links only to macOS system frameworks; no separate Go, Python, or audio executable is needed to run it.
+## Project documents
 
-The custom app icon is in `assets/`. The current Save flow asks for a local folder and then a filename; existing destinations require confirmation.
-
-## Documents
-
-| File | Purpose |
-|---|---|
-| [SPEC.md](SPEC.md) | Normative product behavior, constraints, and defaults |
-| [DESIGN.md](DESIGN.md) | Proposed implementation, native risks, and build approach |
-| [ACCEPTANCE.md](ACCEPTANCE.md) | Requirement-linked acceptance tests and release gate |
-| [TASKS.md](TASKS.md) | Dependency-ordered implementation milestones |
+| Document | Purpose |
+| --- | --- |
+| [Project documents](docs/project/README.md) | Specification, design, acceptance, tasks, and current status |
+| [docs/history/](docs/history/README.md) | Initial prompt and earlier Echo build evidence |
 | [AGENTS.md](AGENTS.md) | Repository instructions for coding agents |
-| [IMPLEMENTATION_PROMPT.md](IMPLEMENTATION_PROMPT.md) | Initial Codex session prompt |
-| [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) | Actual environment, test evidence, and blockers |
 
-## Development process
+## License
 
-1. Review the draft requirements and provisional decisions in SPEC.md.
-2. Validate native dependencies and input/permission behavior before committing to the implementation.
-3. Implement in the order of TASKS.md; maintain traceability to SPEC.md and ACCEPTANCE.md.
-4. Run automated tests and record manual acceptance results on the target Intel Mac.
-5. Treat changes to product behavior as specification changes first; update design and tests accordingly.
-
-SPEC.md governs product behavior. DESIGN.md is a proposed implementation, not an override. ACCEPTANCE.md operationalizes the specification; discrepancies must be resolved rather than silently interpreted. A checked task is not proof of an acceptance pass.
-
-Rehear is the current product name. Public distribution and licensing remain outside this baseline.
+Rehear's source, documentation, screenshot, and app icon are released under the [MIT License](LICENSE). The icon was generated with ChatGPT. Third-party dependencies retain their own licenses; a future binary release must include any required notices.

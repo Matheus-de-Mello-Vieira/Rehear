@@ -2,12 +2,12 @@
 
 ## Objective
 
-Implement the small offline voice-practice recorder described in SPEC.md. Preserve the normal record → listen → repeat loop. Do not build a voice-analysis product.
+Implement the small offline voice-practice recorder described in `docs/project/SPEC.md`. Preserve the normal record → listen → repeat loop. Do not build a voice-analysis product.
 
 ## Authority and process
 
-1. Read README.md, SPEC.md, DESIGN.md, ACCEPTANCE.md and TASKS.md before changing code. Inspect repository and git status first.
-2. SPEC.md controls product behavior; DESIGN.md proposes technical choices; ACCEPTANCE.md defines verification. If they conflict, report the discrepancy and resolve it explicitly. Do not silently change requirements. Keep stable IDs and update affected acceptance cases when approved specification changes occur.
+1. Read `README.md` and the specification, design, acceptance, and task documents in `docs/project/` before changing code. Inspect repository and git status first.
+2. `docs/project/SPEC.md` controls product behavior; `docs/project/DESIGN.md` proposes technical choices; `docs/project/ACCEPTANCE.md` defines verification. If they conflict, report the discrepancy and resolve it explicitly. Do not silently change requirements. Keep stable IDs and update affected acceptance cases when approved specification changes occur.
 3. Work in small milestones, beginning with the feasibility spike. Prefer the smallest working design. Add tests for pure behavior and failure paths; use fake audio devices for deterministic tests. Do not use real microphones in unattended automated tests.
 4. Pin dependencies after verifying compatibility. Do not add frameworks, services, third-party encoders, code generation or unrelated infrastructure without a clear need and documented rationale. No analytics, transcription, AI, cloud or audio analysis.
 5. Never intentionally persist audio except explicit export. Do not log samples or create routine temp WAV files. Do not weaken OS security settings, request unrelated permissions, or silently bypass microphone authorization.
@@ -17,4 +17,4 @@ Implement the small offline voice-practice recorder described in SPEC.md. Preser
 
 ## Definition of done
 
-For each completed milestone, provide changed files, requirement IDs covered, test commands/results, unresolved issues and any decisions beyond the specification. At release, follow ACCEPTANCE.md. The application must run from a packaged `.app` without a separate runtime; `go run` alone is insufficient. Do not add features beyond the baseline without approval.
+For each completed milestone, provide changed files, requirement IDs covered, test commands/results, unresolved issues and any decisions beyond the specification. At release, follow `docs/project/ACCEPTANCE.md`. The application must run from a packaged `.app` without a separate runtime; `go run` alone is insufficient. Do not add features beyond the baseline without approval.
